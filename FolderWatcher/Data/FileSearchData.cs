@@ -139,7 +139,7 @@ namespace Rui.FolderWatcher.Data
             }
 
             String tempSearchWord = searchWord;
-            String tmpTragetWord = targetWord;
+            String tmpTargetWord = targetWord;
             // 曖昧検索の場合は前後に*を付加
             if (vague == true)
             {
@@ -149,10 +149,10 @@ namespace Rui.FolderWatcher.Data
             // 大文字、小文字を区別しない場合は小文字に変換
             if (ignoreCase == false)
             {
-                tmpTragetWord = tmpTragetWord.ToLower();
+                tmpTargetWord = tmpTargetWord.ToLower();
             }
 
-            return Match(tempSearchWord, RegularWord(tmpTragetWord));
+            return Match(tempSearchWord, RegularWord(tmpTargetWord));
         }
 
         /// <summary>

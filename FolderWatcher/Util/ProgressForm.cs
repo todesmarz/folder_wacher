@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Windows.Forms;
 using Rui.FolderWatcher.Data;
 using System.Text;
@@ -7,44 +7,44 @@ namespace Rui.FolderWatcher.Util
 {
     public partial class ProgressForm : Form
     {
-        #region ƒfƒŠƒQ[ƒg
+        #region ãƒ‡ãƒªã‚²ãƒ¼ãƒˆ
         /// <summary>
-        /// i’»’læ“¾ƒfƒŠƒQ[ƒg
+        /// é€²æ—å€¤å–å¾—ãƒ‡ãƒªã‚²ãƒ¼ãƒˆ
         /// </summary>
-        public delegate ProgressData GetProggressValue();
+        public delegate ProgressData GetProgressValue();
         #endregion
 
-        #region ƒfƒŠƒQ[ƒg—p\‘¢‘Ì
+        #region ãƒ‡ãƒªã‚²ãƒ¼ãƒˆç”¨æ§‹é€ ä½“
         /// <summary>
-        /// ƒvƒƒOƒŒƒXƒo[‚É•\¦‚·‚éƒf[ƒ^
+        /// ãƒ—ãƒ­ã‚°ãƒ¬ã‚¹ãƒãƒ¼ã«è¡¨ç¤ºã™ã‚‹ãƒ‡ãƒ¼ã‚¿
         /// </summary>
         public struct ProgressData
         {
-            #region ƒƒ“ƒo[•Ï”
+            #region ãƒ¡ãƒ³ãƒãƒ¼å¤‰æ•°
             /// <summary>
-            /// i’»ó‹µ
+            /// é€²æ—çŠ¶æ³
             /// </summary>
             public int progress;
 
             /// <summary>
-            /// i’»I—¹’l
+            /// é€²æ—çµ‚äº†å€¤
             /// </summary>
             public int maxProgress;
 
             /// <summary>
-            /// ‘ÎÛ‚ÌƒtƒHƒ‹ƒ_–¼
+            /// å¯¾è±¡ã®ãƒ•ã‚©ãƒ«ãƒ€å
             /// </summary>
             public string targetFolderName;
 
             /// <summary>
-            /// ˆ—’†‚Ìƒtƒ@ƒCƒ‹–¼
+            /// å‡¦ç†ä¸­ã®ãƒ•ã‚¡ã‚¤ãƒ«å
             /// </summary>
             public string currentFileName;
             #endregion
 
-            #region ”äŠr
+            #region æ¯”è¼ƒ
             /// <summary>
-            /// ”äŠr
+            /// æ¯”è¼ƒ
             /// </summary>
             /// <param name="obj"></param>
             /// <returns></returns>
@@ -85,7 +85,7 @@ namespace Rui.FolderWatcher.Util
             }
 
             /// <summary>
-            /// ƒnƒbƒVƒ…ƒR[ƒh‚Ìæ“¾
+            /// ãƒãƒƒã‚·ãƒ¥ã‚³ãƒ¼ãƒ‰ã®å–å¾—
             /// </summary>
             /// <returns></returns>
             public override int GetHashCode()
@@ -102,36 +102,36 @@ namespace Rui.FolderWatcher.Util
         }
         #endregion
 
-        #region ƒƒ“ƒo[•Ï”
+        #region ãƒ¡ãƒ³ãƒãƒ¼å¤‰æ•°
         /// <summary>
-        /// Å‘å’l
+        /// æœ€å¤§å€¤
         /// </summary>
         private int maxValue = 100;
 
         /// <summary>
-        /// i’»’læ“¾ƒfƒŠƒQ[ƒg
+        /// é€²æ—å€¤å–å¾—ãƒ‡ãƒªã‚²ãƒ¼ãƒˆ
         /// </summary>
-        private GetProggressValue GetProgressValue;
+        private GetProgressValue GetProgressValue;
 
         /// <summary>
-        /// ˆ—ŠÔ
+        /// å‡¦ç†æ™‚é–“
         /// </summary>
         private int transactionTime;
 
         /// <summary>
-        /// ‘O‰ñ‚Ìˆ—ƒf[ƒ^
+        /// å‰å›ã®å‡¦ç†ãƒ‡ãƒ¼ã‚¿
         /// </summary>
         private ProgressData preProgressData;
 
         /// <summary>
-        /// ƒLƒƒƒ“ƒZƒ‹‚³‚ê‚½‚©”»’f
+        /// ã‚­ãƒ£ãƒ³ã‚»ãƒ«ã•ã‚ŒãŸã‹åˆ¤æ–­
         /// </summary>
         private bool isCancel;
         #endregion
 
-        #region ƒvƒƒpƒeƒB
+        #region ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£
         /// <summary>
-        /// Å‘å’l‚ğæ“¾Aİ’è‚ğ‚·‚é‚±‚Æ‚ª‚Å‚«‚Ü‚·B
+        /// æœ€å¤§å€¤ã‚’å–å¾—ã€è¨­å®šã‚’ã™ã‚‹ã“ã¨ãŒã§ãã¾ã™ã€‚
         /// </summary>
         public int MaxValue
         {
@@ -150,7 +150,7 @@ namespace Rui.FolderWatcher.Util
         }
 
         /// <summary>
-        /// ƒLƒƒƒ“ƒZƒ‹‚³‚ê‚½‚©æ“¾‚·‚é‚±‚Æ‚ªo—ˆ‚Ü‚·B
+        /// ã‚­ãƒ£ãƒ³ã‚»ãƒ«ã•ã‚ŒãŸã‹å–å¾—ã™ã‚‹ã“ã¨ãŒå‡ºæ¥ã¾ã™ã€‚
         /// </summary>
         public bool Canceled
         {
@@ -161,16 +161,16 @@ namespace Rui.FolderWatcher.Util
         }
         #endregion
 
-        #region ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+        #region ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
         /// <summary>
-        /// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+        /// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
         /// </summary>
-        /// <param name="getProgressValue">i’»’læ“¾ƒfƒŠƒQ[ƒg</param>
-        public ProgressForm(GetProggressValue getProgressValue)
+        /// <param name="getProgressValue">é€²æ—å€¤å–å¾—ãƒ‡ãƒªã‚²ãƒ¼ãƒˆ</param>
+        public ProgressForm(GetProgressValue getProgressValue)
         {
             InitializeComponent();
 
-            // null‚Í‹–‚³‚È‚¢
+            // nullã¯è¨±ã•ãªã„
             if (getProgressValue == null)
             {
                 throw new NullReferenceException();
@@ -182,9 +182,9 @@ namespace Rui.FolderWatcher.Util
         }
         #endregion
 
-        #region i’»’l‚Ìİ’è
+        #region é€²æ—å€¤ã®è¨­å®š
         /// <summary>
-        /// i’»’l‚Ìİ’è
+        /// é€²æ—å€¤ã®è¨­å®š
         /// </summary>
         private void SetProgress()
         {
@@ -222,7 +222,7 @@ namespace Rui.FolderWatcher.Util
         #endregion
 
         /// <summary>
-        /// ƒ^ƒCƒ€ƒXƒpƒ“‚©‚çƒtƒH[ƒ}ƒbƒg‚µ‚½•¶š—ñ‚ğæ“¾
+        /// ã‚¿ã‚¤ãƒ ã‚¹ãƒ‘ãƒ³ã‹ã‚‰ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã—ãŸæ–‡å­—åˆ—ã‚’å–å¾—
         /// </summary>
         /// <param name="timeSpan"></param>
         /// <returns></returns>
@@ -236,7 +236,7 @@ namespace Rui.FolderWatcher.Util
             StringBuilder result = new StringBuilder();
             result.Append(Properties.Resources.AlsoTime);
 
-            // ŠÔ
+            // æ™‚é–“
             if (timeSpan.Hours > 0)
             {
                 timeSpan.Add(new TimeSpan(0, 60 - timeSpan.Minutes, 60 - timeSpan.Seconds));
@@ -244,7 +244,7 @@ namespace Rui.FolderWatcher.Util
                 result.AppendFormat(Properties.Resources.HoursFormat, timeSpan.Hours);
             }
 
-            // •ª
+            // åˆ†
             if (timeSpan.Minutes > 0)
             {
                 timeSpan.Add(new TimeSpan(0, 0, 60 - timeSpan.Seconds));
@@ -252,14 +252,14 @@ namespace Rui.FolderWatcher.Util
                 result.AppendFormat(Properties.Resources.MinutesFormat, timeSpan.Minutes);
             }            
 
-            // •b
+            // ç§’
             if (timeSpan.Seconds > 0)
             {
                 int second = (int) (Math.Floor(timeSpan.Seconds % 5.0) * 5);
                 result.AppendFormat(Properties.Resources.SecondsFormat, second);
             }
 
-            // ƒ~ƒŠ•b
+            // ãƒŸãƒªç§’
             if (timeSpan.Seconds == 0 && timeSpan.Milliseconds >= 0)
             {
                 int second = timeSpan.Milliseconds / 200;
@@ -269,9 +269,9 @@ namespace Rui.FolderWatcher.Util
             return result.ToString();
         }
 
-        #region ƒ^ƒCƒ}[ˆ—
+        #region ã‚¿ã‚¤ãƒãƒ¼å‡¦ç†
         /// <summary>
-        /// ƒ^ƒCƒ}[ƒCƒxƒ“ƒg
+        /// ã‚¿ã‚¤ãƒãƒ¼ã‚¤ãƒ™ãƒ³ãƒˆ
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
@@ -281,9 +281,9 @@ namespace Rui.FolderWatcher.Util
         }
         #endregion
 
-        #region ƒ{ƒ^ƒ“ƒCƒxƒ“ƒg
+        #region ãƒœã‚¿ãƒ³ã‚¤ãƒ™ãƒ³ãƒˆ
         /// <summary>
-        /// ƒLƒƒƒ“ƒZƒ‹ƒ{ƒ^ƒ“‰Ÿ‰ºƒCƒxƒ“ƒg
+        /// ã‚­ãƒ£ãƒ³ã‚»ãƒ«ãƒœã‚¿ãƒ³æŠ¼ä¸‹ã‚¤ãƒ™ãƒ³ãƒˆ
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
@@ -300,9 +300,9 @@ namespace Rui.FolderWatcher.Util
         }
         #endregion
 
-        #region ƒtƒH[ƒ€ƒCƒxƒ“ƒg
+        #region ãƒ•ã‚©ãƒ¼ãƒ ã‚¤ãƒ™ãƒ³ãƒˆ
         /// <summary>
-        /// ƒtƒH[ƒ€ƒ[ƒhƒCƒxƒ“ƒg
+        /// ãƒ•ã‚©ãƒ¼ãƒ ãƒ­ãƒ¼ãƒ‰ã‚¤ãƒ™ãƒ³ãƒˆ
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>

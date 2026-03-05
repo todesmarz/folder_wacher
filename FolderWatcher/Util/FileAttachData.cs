@@ -87,7 +87,7 @@ namespace Rui.FolderWatcher.Util
                 set { isAccessDeny = value; }
             }
 
-            public void setLargeIcon(Icon icon)
+            public void SetLargeIcon(Icon icon)
             {
                 if (icon != null)
                 {
@@ -109,7 +109,7 @@ namespace Rui.FolderWatcher.Util
                 }
             }
 
-            public void setSmallIcon(Icon icon)
+            public void SetSmallIcon(Icon icon)
             {
                 if (icon != null)
                 {
@@ -267,7 +267,7 @@ namespace Rui.FolderWatcher.Util
         /// <summary>
         /// 説明一覧
         /// </summary>
-        private static IDictionary<string, string> descriptionDictinary = new Dictionary<string, string>();
+        private static IDictionary<string, string> descriptionDictionary = new Dictionary<string, string>();
         #endregion
 
         #region Dll読み込み
@@ -377,15 +377,15 @@ namespace Rui.FolderWatcher.Util
         {
             get
             {
-                if (descriptionDictinary.ContainsKey(extensionName) == false)
+                if (descriptionDictionary.ContainsKey(extensionName) == false)
                 {
                     SHFILEINFO shinfo = new SHFILEINFO();
                     uint shInfoSize = (uint)Marshal.SizeOf(shinfo);
 
-                    descriptionDictinary.Add(extensionName, GetTypeName(shinfo, shInfoSize, path));
+                    descriptionDictionary.Add(extensionName, GetTypeName(shinfo, shInfoSize, path));
                 }
 
-                return descriptionDictinary[extensionName];
+                return descriptionDictionary[extensionName];
             }
         }
         #endregion
@@ -425,8 +425,8 @@ namespace Rui.FolderWatcher.Util
 
             if (iconList.Contains(iconInfo) == false)
             {
-                iconInfo.setSmallIcon(GetIcon(shinfo, shInfoSize, path, (uint)(SHGFI.Icon | SHGFI.SmallIcon)));
-                iconInfo.setLargeIcon(GetIcon(shinfo, shInfoSize, path, (uint)(SHGFI.Icon | SHGFI.LargeIcon)));
+                iconInfo.SetSmallIcon(GetIcon(shinfo, shInfoSize, path, (uint)(SHGFI.Icon | SHGFI.SmallIcon)));
+                iconInfo.SetLargeIcon(GetIcon(shinfo, shInfoSize, path, (uint)(SHGFI.Icon | SHGFI.LargeIcon)));
 
                 iconList.Add(iconInfo);
             }
@@ -438,11 +438,11 @@ namespace Rui.FolderWatcher.Util
         /// ファイルに関連づけられたアイコンを取得
         /// </summary>
         /// <param name="path">対象ファイルパス</param>
-        /// <param name="uFlag">ふらぐ</param>
+        /// <param name="uFlag">フラグ（SHGFI定数）</param>
         /// <returns>アイコン</returns>
-        private static Icon GetIcon(SHFILEINFO shinfo, uint shOnfoSize, string path, uint uFlag)
+        private static Icon GetIcon(SHFILEINFO shinfo, uint shInfoSize, string path, uint uFlag)
         {
-            IntPtr hSuccess = SHGetFileInfo(path, 0, ref shinfo, shOnfoSize, uFlag);
+            IntPtr hSuccess = SHGetFileInfo(path, 0, ref shinfo, shInfoSize, uFlag);
 
             if (hSuccess == IntPtr.Zero)
             {

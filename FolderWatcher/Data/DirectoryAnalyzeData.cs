@@ -50,7 +50,7 @@ namespace Rui.FolderWatcher.Data
         /// <summary>
         /// 拡張子
         /// </summary>
-        private string extention;
+        private string extension;
 
         /// <summary>
         /// ファイル作成日時
@@ -100,7 +100,7 @@ namespace Rui.FolderWatcher.Data
         /// <summary>
         /// 所有者
         /// </summary>
-        private string owerName;
+        private string ownerName;
 
         /// <summary>
         /// ファイルに関連づけられたデータ
@@ -195,7 +195,7 @@ namespace Rui.FolderWatcher.Data
         {
             get
             {
-                return extention;
+                return extension;
             }
         }
 
@@ -301,7 +301,7 @@ namespace Rui.FolderWatcher.Data
         }
 
         /// <summary>
-        /// ファイル数をを取得することができます。
+        /// ファイル数を取得することができます。
         /// </summary>
         public long FileCount
         {
@@ -447,7 +447,7 @@ namespace Rui.FolderWatcher.Data
         {
             get
             {
-                return owerName;
+                return ownerName;
             }
         }
 
@@ -626,11 +626,11 @@ namespace Rui.FolderWatcher.Data
 
             try
             {
-                this.owerName = string.Empty;
+                this.ownerName = string.Empty;
                 if (fileSecurity != null)
                 {
                     NTAccount account = (NTAccount)fileSecurity.GetOwner(typeof(NTAccount));
-                    this.owerName = account.ToString();
+                    this.ownerName = account.ToString();
                 }
             }
             catch
@@ -638,7 +638,7 @@ namespace Rui.FolderWatcher.Data
             }
 
             this.name = file.Name;
-            this.extention = Path.GetExtension(this.path).ToLower();
+            this.extension = Path.GetExtension(this.path).ToLower();
             this.creationTime = file.CreationTime;
             this.lastModifyDate = file.LastWriteTime;
             this.lastAccessTime = file.LastAccessTime;

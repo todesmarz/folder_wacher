@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Windows.Forms;
 using Rui.FolderWatcher.Data;
 
@@ -6,9 +6,9 @@ namespace Rui.FolderWatcher
 {
     public partial class FolderWatcherSettingForm : Form
     {
-        #region ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+        #region ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
         /// <summary>
-        /// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+        /// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
         /// </summary>
         public FolderWatcherSettingForm()
         {
@@ -29,9 +29,9 @@ namespace Rui.FolderWatcher
         }
         #endregion
 
-        #region ƒ{ƒ^ƒ“ƒCƒxƒ“ƒg
+        #region ãƒœã‚¿ãƒ³ã‚¤ãƒ™ãƒ³ãƒˆ
         /// <summary>
-        /// OKƒ{ƒ^ƒ“‰Ÿ‰ºƒCƒxƒ“ƒg
+        /// OKãƒœã‚¿ãƒ³æŠ¼ä¸‹ã‚¤ãƒ™ãƒ³ãƒˆ
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
@@ -42,7 +42,7 @@ namespace Rui.FolderWatcher
         }
 
         /// <summary>
-        /// Cancelƒ{ƒ^ƒ“‰Ÿ‰ºƒCƒxƒ“ƒg
+        /// Cancelãƒœã‚¿ãƒ³æŠ¼ä¸‹ã‚¤ãƒ™ãƒ³ãƒˆ
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
@@ -52,9 +52,9 @@ namespace Rui.FolderWatcher
         }
         #endregion
 
-        #region •Û‘¶
+        #region ä¿å­˜
         /// <summary>
-        /// •Û‘¶
+        /// ä¿å­˜
         /// </summary>
         private void Save()
         {
@@ -74,9 +74,9 @@ namespace Rui.FolderWatcher
         }
         #endregion
 
-        #region İ’è
+        #region è¨­å®š
         /// <summary>
-        /// “§‰ß“xŒˆ’èƒXƒNƒ[ƒ‹ƒCƒxƒ“ƒg
+        /// é€éåº¦æ±ºå®šã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ã‚¤ãƒ™ãƒ³ãƒˆ
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>

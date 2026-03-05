@@ -33,22 +33,22 @@ namespace Rui.FolderWatcher
         /// <summary>
         /// ナビゲーションペイン表示状態を取得、設定することができます。
         /// </summary>
-        public bool DisplayNavigatinPain
+        public bool DisplayNavigationPane
         {
             get
             {
-                return folderListControl.DisplayNavigatinPain;
+                return folderListControl.DisplayNavigationPane;
             }
             set
             {
-                folderListControl.DisplayNavigatinPain = value;
+                folderListControl.DisplayNavigationPane = value;
             }
         }
 
         /// <summary>
         /// ナビゲーションペイン表示状態を取得、設定することができます。
         /// </summary>
-        public bool DisplayDetailPain
+        public bool DisplayDetailPane
         {
             get
             {
@@ -169,7 +169,7 @@ namespace Rui.FolderWatcher
         }
 
         /// <summary>
-        /// ドラックされたときの処理
+        /// ドラッグされたときの処理
         /// </summary>
 
         protected override void OnDragEnter(DragEventArgs drgevent)
@@ -194,9 +194,9 @@ namespace Rui.FolderWatcher
         /// <summary>
         /// リストの全選択
         /// </summary>
-        public void SeletionAll()
+        public void SelectionAll()
         {
-            folderListControl.SeletionAll();
+            folderListControl.SelectionAll();
         }
 
         /// <summary>

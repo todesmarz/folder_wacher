@@ -69,16 +69,16 @@ namespace Rui.FolderWatcher
         private void FolderWatcher_Load(object sender, EventArgs e)
         {
             FolderWatcherSetting setting = FolderWatcherSetting.Instance;
-            if (setting.FromRectangle.IsEmpty == false)
+            if (setting.FormRectangle.IsEmpty == false)
             {
                 // フォーム位置の復元
                 this.StartPosition = FormStartPosition.Manual;
-                this.Bounds = setting.FromRectangle;
+                this.Bounds = setting.FormRectangle;
             }
 
             // ペインの表示モード
-            this.VisibleDetailPainMenuItem.Checked = setting.DisplayDetailPain;
-            this.VisibleNavigationPainMenuItem.Checked = setting.DisplayNavigatinPain;
+            this.VisibleDetailPainMenuItem.Checked = setting.DisplayDetailPane;
+            this.VisibleNavigationPainMenuItem.Checked = setting.DisplayNavigationPane;
 
             // リストの表示モード
             this.folderViewControl.FolderListViewMode = setting.FolderListViewMode;
@@ -120,7 +120,7 @@ namespace Rui.FolderWatcher
             {
                 if (this.WindowState == FormWindowState.Normal)
                 {
-                    setting.FromRectangle = this.Bounds;
+                    setting.FormRectangle = this.Bounds;
                 }
                 setting.Save();
             }
@@ -222,7 +222,7 @@ namespace Rui.FolderWatcher
         /// <param name="e"></param>
         private void EditSelectAllMenuItem_Click(object sender, EventArgs e)
         {
-            folderViewControl.SeletionAll();
+            folderViewControl.SelectionAll();
         }
 
         /// <summary>
@@ -250,8 +250,8 @@ namespace Rui.FolderWatcher
             }
 
             FolderWatcherSetting setting = FolderWatcherSetting.Instance;
-            setting.DisplayNavigatinPain = item.Checked;
-            this.folderViewControl.DisplayNavigatinPain = item.Checked;
+            setting.DisplayNavigationPane = item.Checked;
+            this.folderViewControl.DisplayNavigationPane = item.Checked;
         }
 
         /// <summary>
@@ -268,8 +268,8 @@ namespace Rui.FolderWatcher
             }
 
             FolderWatcherSetting setting = FolderWatcherSetting.Instance;
-            setting.DisplayDetailPain = item.Checked;
-            this.folderViewControl.DisplayDetailPain = item.Checked;
+            setting.DisplayDetailPane = item.Checked;
+            this.folderViewControl.DisplayDetailPane = item.Checked;
         }
 
         /// <summary>
@@ -408,7 +408,7 @@ namespace Rui.FolderWatcher
         {
             EditCopyMenuItem.Enabled = true;
 
-            if (folderViewControl.SelectedItems == null || folderViewControl.SelectedItems.Length < 0)
+            if (folderViewControl.SelectedItems == null || folderViewControl.SelectedItems.Length <= 0)
             {
                 EditCopyMenuItem.Enabled = false;
             }
@@ -630,7 +630,7 @@ namespace Rui.FolderWatcher
             if (this.WindowState == FormWindowState.Normal)
             {
                 FolderWatcherSetting setting = FolderWatcherSetting.Instance;
-                setting.FromRectangle = this.Bounds;
+                setting.FormRectangle = this.Bounds;
             }
         }
         #endregion
