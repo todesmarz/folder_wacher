@@ -1,62 +1,62 @@
-using System;
+ï»¿using System;
 using Rui.FolderWatcher.Data;
 
 namespace Rui.FolderWatcher.Util
 {
     class DataSize
     {
-        #region ’è”
-        #region ƒTƒCƒY’PˆÊ
+        #region å®šæ•°
+        #region ã‚µã‚¤ã‚ºå˜ä½
         private enum DataSizeUnit : long{
             /// <summary>
-            /// ƒoƒCƒg
+            /// ãƒã‚¤ãƒˆ
             /// </summary>
             Byte = 1,
 
             /// <summary>
-            /// ƒLƒƒoƒCƒg
+            /// ã‚­ãƒ­ãƒã‚¤ãƒˆ
             /// </summary>
             KB = 1024,
 
             /// <summary>
-            /// ƒƒKƒoƒCƒg
+            /// ãƒ¡ã‚¬ãƒã‚¤ãƒˆ
             /// </summary>
             MB = 1024 * KB,
 
             /// <summary>
-            /// ƒMƒKƒoƒCƒg
+            /// ã‚®ã‚¬ãƒã‚¤ãƒˆ
             /// </summary>
             GB = 1024 * MB,
 
             /// <summary>
-            /// ƒeƒ‰ƒoƒCƒg
+            /// ãƒ†ãƒ©ãƒã‚¤ãƒˆ
             /// </summary>
             TB = 1024 * GB,
 
             /// <summary>
-            /// ƒyƒ^ƒoƒCƒg
+            /// ãƒšã‚¿ãƒã‚¤ãƒˆ
             /// </summary>
             PB = 1024 * TB,
 
             /// <summary>
-            /// ƒˆƒ^ƒoƒCƒg
+            /// ãƒ¨ã‚¿ãƒã‚¤ãƒˆ
             /// </summary>
             YB = 1024 * PB
         }
         #endregion
 
         /// <summary>
-        /// •\¦ƒtƒH[ƒ}ƒbƒg
+        /// è¡¨ç¤ºãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆ
         /// </summary>
         private const String SIZE_FORMAT = "{0:#,##0.00}{1}";
         #endregion
 
-        #region ƒTƒCƒY’PˆÊ‚Ì‰‰Z
+        #region ã‚µã‚¤ã‚ºå˜ä½ã®æ¼”ç®—
         /// <summary>
-        /// “KØ‚ÈƒTƒCƒY‚Ì’PˆÊ‚É‚È‚¨‚µ‚Ü‚·B
+        /// é©åˆ‡ãªã‚µã‚¤ã‚ºã®å˜ä½ã«ãªãŠã—ã¾ã™ã€‚
         /// </summary>
-        /// <param name="size">ƒTƒCƒY</param>
-        /// <returns>“KØ‚È’PˆÊ‚ÌƒTƒCƒY</returns>
+        /// <param name="size">ã‚µã‚¤ã‚º</param>
+        /// <returns>é©åˆ‡ãªå˜ä½ã®ã‚µã‚¤ã‚º</returns>
         public static String GetRegularSize(long size)
         {
             double detailSize = size;
@@ -89,9 +89,9 @@ namespace Rui.FolderWatcher.Util
         }
         #endregion
 
-        #region •ÏŠ·
+        #region å¤‰æ›
         /// <summary>
-        /// “KØ‚ÈƒTƒCƒY•¶š—ñ‚©‚çƒTƒCƒY‚É•ÏŠ·‚µ‚Ü‚·B
+        /// é©åˆ‡ãªã‚µã‚¤ã‚ºæ–‡å­—åˆ—ã‹ã‚‰ã‚µã‚¤ã‚ºã«å¤‰æ›ã—ã¾ã™ã€‚
         /// </summary>
         /// <param name="regularSize"></param>
         /// <returns></returns>

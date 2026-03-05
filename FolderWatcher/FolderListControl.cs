@@ -41,7 +41,7 @@ namespace Rui.FolderWatcher
         /// <summary>
         /// ソートアルゴリズム
         /// </summary>
-        private FileListVewItemComparer comapre;
+        private FileListVewItemComparer compare;
 
         /// <summary>
         /// ソートを行ったか
@@ -102,7 +102,7 @@ namespace Rui.FolderWatcher
         /// <summary>
         /// ナビゲーションペイン表示状態を設定、取得することができます。
         /// </summary>
-        public bool DisplayNavigatinPain
+        public bool DisplayNavigationPane
         {
             set
             {
@@ -148,7 +148,7 @@ namespace Rui.FolderWatcher
             fileListView.LargeImageList.ColorDepth = ColorDepth.Depth32Bit;
             fileListView.LargeImageList.ImageSize = new Size(48, 48);
 
-            comapre = new FileListVewItemComparer();
+            compare = new FileListVewItemComparer();
         }
 
         /// <summary>
@@ -353,7 +353,7 @@ namespace Rui.FolderWatcher
         /// </summary>
         /// <param name="listView">リストビュー</param>
         /// <param name="analyzeData">解析データ</param>
-        private static void SetDirecotryInnerInfoListView(ListView listView, DirectoryAnalyzeData analyzeData)
+        private static void SetDirectoryInnerInfoListView(ListView listView, DirectoryAnalyzeData analyzeData)
         {
             // リストを初期化
             listView.Items.Clear();
@@ -365,7 +365,7 @@ namespace Rui.FolderWatcher
 
             // 解析データをリストビューに登録
             listView.BeginUpdate();
-            SetDirecotryInnerInfoListView(listView, analyzeData, ref smallIconList, ref largeIconList);
+            SetDirectoryInnerInfoListView(listView, analyzeData, ref smallIconList, ref largeIconList);
 
             listView.SmallImageList.Images.AddRange(smallIconList.ToArray());
             listView.LargeImageList.Images.AddRange(largeIconList.ToArray());
@@ -384,7 +384,7 @@ namespace Rui.FolderWatcher
         /// </summary>
         /// <param name="listView">リストビュー</param>
         /// <param name="innerDataList">登録するデータ</param>
-        private static void SetDirecotryInnerInfoListView(ListView listView, DirectoryAnalyzeData analyzeData,
+        private static void SetDirectoryInnerInfoListView(ListView listView, DirectoryAnalyzeData analyzeData,
             ref List<Image> smallIconList, ref List<Image> largeIconList)
         {
             // サブディレクトリを登録
@@ -480,7 +480,7 @@ namespace Rui.FolderWatcher
         /// <summary>
         /// アイテムを全選択します。
         /// </summary>
-        public void SeletionAll()
+        public void SelectionAll()
         {
             fileListView.Focus();
 
@@ -526,10 +526,10 @@ namespace Rui.FolderWatcher
                 return;
             }
 
-            SetDirecotryInnerInfoListView(fileListView, (DirectoryAnalyzeData) e.Node.Tag);
+            SetDirectoryInnerInfoListView(fileListView, (DirectoryAnalyzeData) e.Node.Tag);
             if (isSorted == true)
             {
-                fileListView.ListViewItemSorter = comapre;
+                fileListView.ListViewItemSorter = compare;
                 fileListView.Sort();
                 fileListView.ListViewItemSorter = null;
             }
@@ -652,8 +652,8 @@ namespace Rui.FolderWatcher
         /// <param name="e"></param>
         private void fileListView_ColumnClick(object sender, ColumnClickEventArgs e)
         {
-            comapre.ColumnIndex = e.Column;
-            this.fileListView.ListViewItemSorter = comapre;
+            compare.ColumnIndex = e.Column;
+            this.fileListView.ListViewItemSorter = compare;
             this.fileListView.Sort();
             this.fileListView.ListViewItemSorter = null;
 

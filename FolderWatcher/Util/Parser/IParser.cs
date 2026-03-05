@@ -8,7 +8,7 @@ namespace Rui.FolderWatcher.Util.Parser
     public interface IParser
     {
         /// <summary>
-        /// 文字列配列を変換します、
+        /// 文字列配列を変換します。
         /// </summary>
         /// <param name="srcData">変換前文字列配列</param>
         /// <param name="isAllData">内部のファイルも変換対象</param>

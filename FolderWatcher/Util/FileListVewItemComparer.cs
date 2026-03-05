@@ -11,7 +11,7 @@ namespace Rui.FolderWatcher.Util
         /// <summary>
         /// ソート対象列番号
         /// </summary>
-        private int colunIndex;
+        private int columnIndex;
 
         /// <summary>
         /// 昇順でソートする場合は true
@@ -27,7 +27,7 @@ namespace Rui.FolderWatcher.Util
         {
             set
             {
-                if (colunIndex == value)
+                if (columnIndex == value)
                 {
                     ascending = !ascending;
                 }
@@ -35,11 +35,11 @@ namespace Rui.FolderWatcher.Util
                 {
                     ascending = true;
                 }
-                colunIndex = value;
+                columnIndex = value;
             }
             get
             {
-                return colunIndex;
+                return columnIndex;
             }
         }
 
@@ -92,10 +92,10 @@ namespace Rui.FolderWatcher.Util
         /// <returns></returns>
         private int CompareTo(ListViewItem firstItem, ListViewItem secondItem)
         {
-            string firstItemText = firstItem.SubItems[colunIndex].Text;
-            string secondItemText = secondItem.SubItems[colunIndex].Text;
+            string firstItemText = firstItem.SubItems[columnIndex].Text;
+            string secondItemText = secondItem.SubItems[columnIndex].Text;
 
-            Type type = firstItem.ListView.Columns[colunIndex].Tag as Type;
+            Type type = firstItem.ListView.Columns[columnIndex].Tag as Type;
             if (type == null || type == typeof(string) || type == typeof(bool))
             {
                 return firstItemText.CompareTo(secondItemText);

@@ -39,14 +39,14 @@ namespace Rui.FolderWatcher.Util.Parser
         /// <summary>
         /// 区切り文字
         /// </summary>
-        private char separeter;
+        private char separator;
         #endregion
 
         #region 初期化
                 /// <summary>
         /// コンストラクタ
         /// </summary>
-        /// <param name="separeter">区切り文字</param>
+        /// <param name="separator">区切り文字</param>
         public CsvParser() : this(DefaultDelimiter)
         {
 
@@ -54,10 +54,10 @@ namespace Rui.FolderWatcher.Util.Parser
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        /// <param name="separeter">区切り文字</param>
-        public CsvParser(char separeter)
+        /// <param name="separator">区切り文字</param>
+        public CsvParser(char separator)
         {
-            this.separeter = separeter;
+            this.separator = separator;
         }
         #endregion
 
@@ -120,11 +120,11 @@ namespace Rui.FolderWatcher.Util.Parser
             StringBuilder csvData = new StringBuilder();
             foreach (string data in srcData)
             {
-                if (0 <= data.IndexOf(separeter))
+                if (0 <= data.IndexOf(separator))
                 {
                     csvData.Append(DoubleQuart);
                     string value = data;
-                    if (0 <= data.IndexOf(separeter))
+                    if (0 <= data.IndexOf(separator))
                     {
                         value = value.Replace(DoubleQuart.ToString(), replaceWord);
                     }
@@ -137,7 +137,7 @@ namespace Rui.FolderWatcher.Util.Parser
                     csvData.Append(data);
                 }
 
-                csvData.Append(separeter);
+                csvData.Append(separator);
             }
 
             csvData.Remove(csvData.Length - 1, 1);

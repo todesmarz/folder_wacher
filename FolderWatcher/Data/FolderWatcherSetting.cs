@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.IO;
 using System.Windows.Forms;
 using System.Xml;
@@ -12,123 +12,123 @@ namespace Rui.FolderWatcher.Data
     [XmlRoot("Setting")]
     public class FolderWatcherSetting
     {
-        #region ’è”
+        #region å®šæ•°
         /// <summary>
-        /// ƒtƒ@ƒCƒ‹–¼
+        /// ãƒ•ã‚¡ã‚¤ãƒ«å
         /// </summary>
         private const String SETTING_FILE_NAME = "Setting.xml";
         #endregion
 
-        #region —ñ‹“‘Ì
+        #region åˆ—æŒ™ä½“
         /// <summary>
-        /// ƒTƒCƒY—ñ‹“‘Ì
+        /// ã‚µã‚¤ã‚ºåˆ—æŒ™ä½“
         /// </summary>
         public enum SizeUnitKind
         {
             /// <summary>
-            /// ©“®
+            /// è‡ªå‹•
             /// </summary>
             Auto,
 
             /// <summary>
-            /// ƒoƒCƒg
+            /// ãƒã‚¤ãƒˆ
             /// </summary>
             Byte,
 
             /// <summary>
-            /// ƒLƒƒoƒCƒg
+            /// ã‚­ãƒ­ãƒã‚¤ãƒˆ
             /// </summary>
             Kb,
 
             /// <summary>
-            /// ƒƒKƒoƒCƒg
+            /// ãƒ¡ã‚¬ãƒã‚¤ãƒˆ
             /// </summary>
             Mb,
         }
 
         /// <summary>
-        /// ƒtƒ@ƒCƒ‹ƒAƒCƒeƒ€—ñ‹“‘Ì
+        /// ãƒ•ã‚¡ã‚¤ãƒ«ã‚¢ã‚¤ãƒ†ãƒ åˆ—æŒ™ä½“
         /// </summary>
         public enum FileItemKind
         {
             /// <summary>
-            /// ƒtƒ@ƒCƒ‹–¼
+            /// ãƒ•ã‚¡ã‚¤ãƒ«å
             /// </summary>
             Name,
 
             /// <summary>
-            /// ƒtƒ@ƒCƒ‹ƒpƒX
+            /// ãƒ•ã‚¡ã‚¤ãƒ«ãƒ‘ã‚¹
             /// </summary>
             DirectoryName,
 
             /// <summary>
-            /// Šg’£q
+            /// æ‹¡å¼µå­
             /// </summary>
             Extention,
 
             /// <summary>
-            /// ì¬“ú
+            /// ä½œæˆæ—¥æ™‚
             /// </summary>
             CreationDate,
 
             /// <summary>
-            /// •ÏX“ú
+            /// å¤‰æ›´æ—¥æ™‚
             /// </summary>
             LastModifyDate,
 
             /// <summary>
-            /// ƒAƒNƒZƒX“ú
+            /// ã‚¢ã‚¯ã‚»ã‚¹æ—¥æ™‚
             /// </summary>
             LastAccessDate,
 
             /// <summary>
-            /// “Ç‚İæ‚èê—p
+            /// èª­ã¿å–ã‚Šå°‚ç”¨
             /// </summary>
             ReadOnly,
 
             /// <summary>
-            /// ‰B‚µƒtƒ@ƒCƒ‹
+            /// éš ã—ãƒ•ã‚¡ã‚¤ãƒ«
             /// </summary>
             Hidden,
 
             /// <summary>
-            /// ƒAƒNƒZƒX‹‘”Û
+            /// ã‚¢ã‚¯ã‚»ã‚¹æ‹’å¦
             /// </summary>
             AccessDeny,
 
             /// <summary>
-            /// ƒTƒCƒY
+            /// ã‚µã‚¤ã‚º
             /// </summary>
             DataSize,
 
             /// <summary>
-            /// ƒtƒ@ƒCƒ‹”
+            /// ãƒ•ã‚¡ã‚¤ãƒ«æ•°
             /// </summary>
             FileCount,
 
             /// <summary>
-            /// ƒfƒBƒŒƒNƒgƒŠ”
+            /// ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªæ•°
             /// </summary>
             DirectoryCount,
 
             /// <summary>
-            /// í—Ş
+            /// ç¨®é¡
             /// </summary>
             Kind,
 
             /// <summary>
-            /// Š—LÒ
+            /// æ‰€æœ‰è€…
             /// </summary>
             Owner,
 
             /// <summary>
-            /// ƒnƒbƒVƒ…’l
+            /// ãƒãƒƒã‚·ãƒ¥å€¤
             /// </summary>
             Hash
         }
 
         /// <summary>
-        /// ƒnƒbƒVƒ…‚Ìí—Ş
+        /// ãƒãƒƒã‚·ãƒ¥ã®ç¨®é¡
         /// </summary>
         public enum HashKind
         {
@@ -140,71 +140,71 @@ namespace Rui.FolderWatcher.Data
         }
         #endregion
 
-        #region ƒƒ“ƒo•Ï”
+        #region ãƒ¡ãƒ³ãƒå¤‰æ•°
         /// <summary>
-        /// ©g
+        /// è‡ªèº«
         /// </summary>
         private static FolderWatcherSetting instance = null;
 
         /// <summary>
-        /// ©“®ƒTƒCƒY’PˆÊ‰‰Z‚ğs‚¤‚©
+        /// è‡ªå‹•ã‚µã‚¤ã‚ºå˜ä½æ¼”ç®—ã‚’è¡Œã†ã‹
         /// </summary>
         private SizeUnitKind sizeUnit;
 
         /// <summary>
-        /// İ’è‚Ì•Û‘¶‚ğ‚·‚é
+        /// è¨­å®šã®ä¿å­˜ã‚’ã™ã‚‹
         /// </summary>
         private Boolean isSaveSettingFile;
 
         /// <summary>
-        /// ƒtƒH[ƒ€‚Ì•\¦ˆÊ’u
+        /// ãƒ•ã‚©ãƒ¼ãƒ ã®è¡¨ç¤ºä½ç½®
         /// </summary>
         private System.Drawing.Rectangle formRectangle;
 
         /// <summary>
-        /// ƒiƒrƒQ[ƒVƒ‡ƒ“ƒyƒCƒ“•\¦ó‘Ô
+        /// ãƒŠãƒ“ã‚²ãƒ¼ã‚·ãƒ§ãƒ³ãƒšã‚¤ãƒ³è¡¨ç¤ºçŠ¶æ…‹
         /// </summary>
-        private bool isDisplayNavigatinPain;
+        private bool isDisplayNavigationPane;
 
         /// <summary>
-        /// Ú×ƒyƒCƒ“•\¦ó‘Ô
+        /// è©³ç´°ãƒšã‚¤ãƒ³è¡¨ç¤ºçŠ¶æ…‹
         /// </summary>
         private bool isDisplayDetailPain;
 
         /// <summary>
-        /// ƒtƒHƒ‹ƒ_ƒŠƒXƒg‚Ì•\¦ƒ‚[ƒh
+        /// ãƒ•ã‚©ãƒ«ãƒ€ãƒªã‚¹ãƒˆã®è¡¨ç¤ºãƒ¢ãƒ¼ãƒ‰
         /// </summary>
         private View folderListViewMode;
 
         /// <summary>
-        /// •\¦ƒtƒ@ƒCƒ‹ƒAƒCƒeƒ€ƒŠƒXƒg
+        /// è¡¨ç¤ºãƒ•ã‚¡ã‚¤ãƒ«ã‚¢ã‚¤ãƒ†ãƒ ãƒªã‚¹ãƒˆ
         /// </summary>
         private FileItemKind[] fileItemList = new FileItemKind[0];
 
         /// <summary>
-        /// ÅŒã‚ÉŠJ‚¢‚½ƒtƒHƒ‹ƒ_
+        /// æœ€å¾Œã«é–‹ã„ãŸãƒ•ã‚©ãƒ«ãƒ€
         /// </summary>
         private string lastOpenFolder;
 
         /// <summary>
-        /// ƒnƒbƒVƒ…‚Ìí—Ş
+        /// ãƒãƒƒã‚·ãƒ¥ã®ç¨®é¡
         /// </summary>
         private HashKind hashKind;
 
         /// <summary>
-        /// ‘Š‘ÎƒpƒX•\¦
+        /// ç›¸å¯¾ãƒ‘ã‚¹è¡¨ç¤º
         /// </summary>
         private bool isRelativePath;
 
         /// <summary>
-        /// “§‰ß’l
+        /// é€éå€¤
         /// </summary>
         private int opacity;
         #endregion
 
-        #region ƒvƒƒpƒeƒB
+        #region ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£
         /// <summary>
-        /// ©g‚ÌƒCƒ“ƒXƒ^ƒ“ƒX‚ğæ“¾‚·‚é‚±‚Æ‚ª‚Å‚«‚Ü‚·B
+        /// è‡ªèº«ã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã‚’å–å¾—ã™ã‚‹ã“ã¨ãŒã§ãã¾ã™ã€‚
         /// </summary>
         public static FolderWatcherSetting Instance
         {
@@ -217,7 +217,7 @@ namespace Rui.FolderWatcher.Data
         }
 
         /// <summary>
-        /// ©“®ƒTƒCƒY’PˆÊ‰‰Z‚ğs‚¤‚©‚ğİ’èAæ“¾‚·‚é‚±‚Æ‚ª‚Å‚«‚Ü‚·B
+        /// è‡ªå‹•ã‚µã‚¤ã‚ºå˜ä½æ¼”ç®—ã‚’è¡Œã†ã‹ã‚’è¨­å®šã€å–å¾—ã™ã‚‹ã“ã¨ãŒã§ãã¾ã™ã€‚
         /// </summary>
         public SizeUnitKind SizeUnit
         {
@@ -233,7 +233,7 @@ namespace Rui.FolderWatcher.Data
         }
 
         /// <summary>
-        /// İ’è‚ğƒtƒ@ƒCƒ‹‚Ö•Û‘¶‚·‚é‚©‚ğİ’èAæ“¾‚·‚é‚±‚Æ‚ª‚Å‚«‚Ü‚·B
+        /// è¨­å®šã‚’ãƒ•ã‚¡ã‚¤ãƒ«ã¸ä¿å­˜ã™ã‚‹ã‹ã‚’è¨­å®šã€å–å¾—ã™ã‚‹ã“ã¨ãŒã§ãã¾ã™ã€‚
         /// </summary>
         public Boolean SaveSettingFile
         {
@@ -249,9 +249,9 @@ namespace Rui.FolderWatcher.Data
         }
 
         /// <summary>
-        /// ƒtƒH[ƒ€‚ÌˆÊ’u‚ğİ’èAæ“¾‚·‚é‚±‚Æ‚ª‚Å‚«‚Ü‚·B
+        /// ãƒ•ã‚©ãƒ¼ãƒ ã®ä½ç½®ã‚’è¨­å®šã€å–å¾—ã™ã‚‹ã“ã¨ãŒã§ãã¾ã™ã€‚
         /// </summary>
-        public System.Drawing.Rectangle FromRectangle
+        public System.Drawing.Rectangle FormRectangle
         {
             set
             {
@@ -264,7 +264,7 @@ namespace Rui.FolderWatcher.Data
         }
 
         /// <summary>
-        /// “§‰ß’l‚ğİ’èAæ“¾‚·‚é‚±‚Æ‚ª‚Å‚«‚Ü‚·B
+        /// é€éå€¤ã‚’è¨­å®šã€å–å¾—ã™ã‚‹ã“ã¨ãŒã§ãã¾ã™ã€‚
         /// </summary>
         public int Opacity
         {
@@ -280,23 +280,23 @@ namespace Rui.FolderWatcher.Data
         }
 
         /// <summary>
-        /// ƒiƒrƒQ[ƒVƒ‡ƒ“ƒyƒCƒ“•\¦ó‘Ô‚ğİ’èAæ“¾‚·‚é‚±‚Æ‚ª‚Å‚«‚Ü‚·B
+        /// ãƒŠãƒ“ã‚²ãƒ¼ã‚·ãƒ§ãƒ³ãƒšã‚¤ãƒ³è¡¨ç¤ºçŠ¶æ…‹ã‚’è¨­å®šã€å–å¾—ã™ã‚‹ã“ã¨ãŒã§ãã¾ã™ã€‚
         /// </summary>
-        public bool DisplayNavigatinPain
+        public bool DisplayNavigationPane
         {
             set
             {
-                isDisplayNavigatinPain = value;
+                isDisplayNavigationPane = value;
             }
 
             get
             {
-                return isDisplayNavigatinPain;
+                return isDisplayNavigationPane;
             }
         }
 
         /// <summary>
-        /// ƒiƒrƒQ[ƒVƒ‡ƒ“ƒyƒCƒ“•\¦ó‘Ô‚ğİ’èAæ“¾‚·‚é‚±‚Æ‚ª‚Å‚«‚Ü‚·B
+        /// ãƒŠãƒ“ã‚²ãƒ¼ã‚·ãƒ§ãƒ³ãƒšã‚¤ãƒ³è¡¨ç¤ºçŠ¶æ…‹ã‚’è¨­å®šã€å–å¾—ã™ã‚‹ã“ã¨ãŒã§ãã¾ã™ã€‚
         /// </summary>
         public bool DisplayDetailPain
         {
@@ -312,7 +312,7 @@ namespace Rui.FolderWatcher.Data
         }
 
         /// <summary>
-        /// ƒtƒHƒ‹ƒ_ƒŠƒXƒg‚Ì•\¦ƒ‚[ƒh‚ğİ’èAæ“¾‚·‚é‚±‚Æ‚ª‚Å‚«‚Ü‚·B
+        /// ãƒ•ã‚©ãƒ«ãƒ€ãƒªã‚¹ãƒˆã®è¡¨ç¤ºãƒ¢ãƒ¼ãƒ‰ã‚’è¨­å®šã€å–å¾—ã™ã‚‹ã“ã¨ãŒã§ãã¾ã™ã€‚
         /// </summary>
         public View FolderListViewMode
         {
@@ -327,7 +327,7 @@ namespace Rui.FolderWatcher.Data
         }
 
         /// <summary>
-        /// ÅŒã‚ÉŠJ‚¢‚½ƒtƒHƒ‹ƒ_‚ğİ’èAæ“¾‚·‚é‚±‚Æ‚ª‚Å‚«‚Ü‚·B
+        /// æœ€å¾Œã«é–‹ã„ãŸãƒ•ã‚©ãƒ«ãƒ€ã‚’è¨­å®šã€å–å¾—ã™ã‚‹ã“ã¨ãŒã§ãã¾ã™ã€‚
         /// </summary>
         public String LastOpenFolder
         {
@@ -342,7 +342,7 @@ namespace Rui.FolderWatcher.Data
         }
 
         /// <summary>
-        /// ƒtƒ@ƒCƒ‹ƒAƒCƒeƒ€ˆê——‚ğİ’èAæ“¾‚·‚é‚±‚Æ‚ª‚Å‚«‚Ü‚·B
+        /// ãƒ•ã‚¡ã‚¤ãƒ«ã‚¢ã‚¤ãƒ†ãƒ ä¸€è¦§ã‚’è¨­å®šã€å–å¾—ã™ã‚‹ã“ã¨ãŒã§ãã¾ã™ã€‚
         /// </summary>
         public FileItemKind[] FileItemList
         {
@@ -361,7 +361,7 @@ namespace Rui.FolderWatcher.Data
         }
 
         /// <summary>
-        /// ƒnƒbƒVƒ…‚Ìí—Ş‚ğİ’èAæ“¾‚·‚é‚±‚Æ‚ª‚Å‚«‚Ü‚·B
+        /// ãƒãƒƒã‚·ãƒ¥ã®ç¨®é¡ã‚’è¨­å®šã€å–å¾—ã™ã‚‹ã“ã¨ãŒã§ãã¾ã™ã€‚
         /// </summary>
         public HashKind Hash
         {
@@ -376,7 +376,7 @@ namespace Rui.FolderWatcher.Data
         }
 
         /// <summary>
-        /// ‘Š‘ÎƒpƒX•\¦‚©‚ğİ’èAæ“¾‚·‚é‚±‚Æ‚ª‚Å‚«‚Ü‚·B
+        /// ç›¸å¯¾ãƒ‘ã‚¹è¡¨ç¤ºã‹ã‚’è¨­å®šã€å–å¾—ã™ã‚‹ã“ã¨ãŒã§ãã¾ã™ã€‚
         /// </summary>
         public bool RelativePath
         {
@@ -391,13 +391,13 @@ namespace Rui.FolderWatcher.Data
         }
         #endregion
 
-        #region ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+        #region ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
         /// <summary>
-        /// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+        /// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
         /// </summary>
         static FolderWatcherSetting()
         {
-            // UtiltyƒNƒ‰ƒX‚Ì‚½‚ßƒRƒ“ƒXƒgƒ‰ƒNƒ^‚Í private
+            // Utiltyã‚¯ãƒ©ã‚¹ã®ãŸã‚ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã¯ private
             try
             {
                 instance = FolderWatcherSetting.Load();
@@ -426,7 +426,7 @@ namespace Rui.FolderWatcher.Data
 
             isDisplayDetailPain = true;
 
-            isDisplayNavigatinPain = true;
+            isDisplayNavigationPane = true;
 
             hashKind = HashKind.None;
 
@@ -434,21 +434,21 @@ namespace Rui.FolderWatcher.Data
         }
         #endregion
 
-        #region İ’è
+        #region è¨­å®š
         /// <summary>
-        /// İ’è‚Ì“Ç‚İ‚İ
+        /// è¨­å®šã®èª­ã¿è¾¼ã¿
         /// </summary>
         private static FolderWatcherSetting Load()
         {
             XmlSerializer serializer = new XmlSerializer(typeof(FolderWatcherSetting));
 
-            // ÀsƒpƒX‚Ìƒtƒ@ƒCƒ‹‚ğ“Ç‚İ‚Ş
+            // å®Ÿè¡Œãƒ‘ã‚¹ã®ãƒ•ã‚¡ã‚¤ãƒ«ã‚’èª­ã¿è¾¼ã‚€
             String execPath = Path.GetDirectoryName(Application.ExecutablePath);
             String filePath = Path.Combine(execPath, SETTING_FILE_NAME);
 
             if (File.Exists(filePath) == false)
             {
-                // ƒtƒ@ƒCƒ‹‚ª‚È‚¢ê‡‚Í‰½‚à‚µ‚È‚¢
+                // ãƒ•ã‚¡ã‚¤ãƒ«ãŒãªã„å ´åˆã¯ä½•ã‚‚ã—ãªã„
                 return new FolderWatcherSetting();
             }
 
@@ -462,7 +462,7 @@ namespace Rui.FolderWatcher.Data
         }
 
         /// <summary>
-        /// İ’è‚Ì•Û‘¶
+        /// è¨­å®šã®ä¿å­˜
         /// </summary>
         public void Save()
         {
@@ -473,7 +473,7 @@ namespace Rui.FolderWatcher.Data
 
             XmlSerializer serializer = new XmlSerializer(typeof(FolderWatcherSetting));
 
-            // ÀsƒpƒX‚É•Û‘¶‚·‚éB
+            // å®Ÿè¡Œãƒ‘ã‚¹ã«ä¿å­˜ã™ã‚‹ã€‚
             String execPath = Path.GetDirectoryName(Application.ExecutablePath);
             String filePath = Path.Combine(execPath, SETTING_FILE_NAME);
 
@@ -484,20 +484,20 @@ namespace Rui.FolderWatcher.Data
          }
         #endregion
 
-        #region ƒŠƒ\[ƒX‚Ì“Ç‚İ‚İ
+        #region ãƒªã‚½ãƒ¼ã‚¹ã®èª­ã¿è¾¼ã¿
         /// <summary>
-        /// ƒŠƒ\[ƒXƒtƒ@ƒCƒ‹‚©‚ç•¶š—ñ‚ğæ“¾‚µ‚Ü‚·B
+        /// ãƒªã‚½ãƒ¼ã‚¹ãƒ•ã‚¡ã‚¤ãƒ«ã‹ã‚‰æ–‡å­—åˆ—ã‚’å–å¾—ã—ã¾ã™ã€‚
         /// </summary>
         /// <param name="item">FileItemKind</param>
         /// <returns></returns>
         public static String GetString(FileItemKind item)
         {
-            //Œ»İÀs‚µ‚Ä‚¢‚éAssembly‚ğæ“¾‚·‚é
+            //ç¾åœ¨å®Ÿè¡Œã—ã¦ã„ã‚‹Assemblyã‚’å–å¾—ã™ã‚‹
             System.Reflection.Assembly asm;
             asm = System.Reflection.Assembly.GetExecutingAssembly();
 
-            //ResourceManagerƒIƒuƒWƒFƒNƒg‚Ìì¬
-            //ƒŠƒ\[ƒXƒtƒ@ƒCƒ‹–¼‚ª"Resource1.resources"‚¾‚Æ‚·‚é
+            //ResourceManagerã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ä½œæˆ
+            //ãƒªã‚½ãƒ¼ã‚¹ãƒ•ã‚¡ã‚¤ãƒ«åãŒ"Resource1.resources"ã ã¨ã™ã‚‹
             System.Resources.ResourceManager rm =
                 new System.Resources.ResourceManager(
                     typeof(FolderWatcherSetting).Namespace + ".ListItemResource", asm);
